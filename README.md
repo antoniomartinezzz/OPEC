@@ -84,7 +84,6 @@ Copy and edit `config.py`:
 ```python
 # config.py
 PROJECT_FOLDER = "/path/to/your/data"   # root folder containing resilience/ subfolders
-NBT_CODE_FOLDER = "/path/to/nbt"        # path to NBT toolbox (lab-internal, see note below)
 ```
 
 All analysis scripts import from `config.py` instead of `configuration.properties`.
@@ -103,9 +102,6 @@ Scripts are structured as exploratory notebooks (using `#%%` cells). Open in VS 
 
 ### External / public
 All listed in `requirements.txt`. Install via pip or conda.
-
-### Lab-internal (NBT toolbox)
-`Pairwise_ortho.py` uses `SignalContainer` and `BandpassFilterStep` from the NBT toolbox, which is internal to the lab. If you don't have access to NBT, you can replace these with `mne.io.read_raw_fif()` and `mne.filter.filter_data()` respectively — the rest of the pipeline is standard Python/MNE.
 
 ### Data
 Source-reconstructed EEG files (`.fif` format, Schaefer 100-region parcellation) are not included in this repository. The pipeline expects them in `PROJECT_FOLDER/resilience/6.resilience_source_reconstructed_schaeffer100_yeo7/`.
